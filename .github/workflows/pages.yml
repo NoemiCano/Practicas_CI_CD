@@ -32,8 +32,8 @@ jobs:
         run: npm run docs:build
       - name: Montar la carpeta site
         run: |
-          mkdir -p site
-          cp -r site-src/* site/ && mkdir -p site/api && cp -r dist/docs/* site/api/
+          mkdir -p site/api
+          cp site-src/index.html site/ && cp dist/docs/index.html site/api/
       - name: Subir site como artefacto
         uses: actions/upload-pages-artifact@v4
         with:
