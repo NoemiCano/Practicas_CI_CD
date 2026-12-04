@@ -36,4 +36,5 @@ jobs:
           cp -r site-src/* site/ && mkdir -p site/api && cp -r dist/docs/* site/api/
       - name: Subir site como artefacto
         uses: actions/upload-pages-artifact@v4
-        path: site
+        with:
+          path: site
