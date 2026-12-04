@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: 'pages'
+  group: pages
   cancel-in-progress: false
 
 jobs:
@@ -31,10 +31,8 @@ jobs:
       - name: Generar documentación
         run: npm run docs:build
       - name: Montar la carpeta site
-        run: |
-          mkdir -p site/api
-          cp site-src/index.html site/ && cp dist/docs/index.html site/api/
+        run: mkdir -p site/api && cp site-src/index.html site/ && cp dist/docs/index.html site/api/
       - name: Subir site como artefacto
         uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: site/
