@@ -37,5 +37,4 @@ jobs:
       - name: Subir site como artefacto
         uses: actions/upload-pages-artifact@v4
         with:
-          name: path
           path: site
