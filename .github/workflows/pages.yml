@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: 'pages'
+  group: pages
   cancel-in-progress: false
 
 jobs:
@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descarga el código
-        uses: action/checkout@v4
+        uses: actions/checkout@v4
       - name: Instalar node
         uses: actions/setup-node@v4
         with:
@@ -31,10 +31,21 @@ jobs:
       - name: Generar documentación
         run: npm run docs:build
       - name: Montar la carpeta site
-        run: |
-          mkdir -p site
-          cp -r site-src/* site/ && mkdir -p site/api && cp -r dist/docs/* site/api/
+        run: mkdir -p site/api && cp site-src/index.html site/ && cp dist/docs/index.html site/api/
       - name: Subir site como artefacto
         uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: site/
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        
