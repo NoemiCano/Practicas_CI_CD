@@ -50,7 +50,7 @@ jobs:
   sbom:
     needs: verify
     runs-on: ubuntu-latest
-    stemps:
+    steps:
       - name: Descargar el código
         uses: actions/checkout@v4
       - name: Preparar node y cache
