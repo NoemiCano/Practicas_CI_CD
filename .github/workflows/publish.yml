@@ -16,7 +16,7 @@ jobs:
       - name: Descarga el código
         uses: actions/checkout@v4
       - name: Preparar node y cahe npm
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
       - name: Instalar dependencias
         run: npm ci
       - name: Ejecutar los controles
@@ -54,7 +54,7 @@ jobs:
       - name: Descargar el código
         uses: actions/checkout@v4
       - name: Preparar node y cache
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
       - name: Instalar dependencias
         run: npm ci
       - name: Generar inventario
