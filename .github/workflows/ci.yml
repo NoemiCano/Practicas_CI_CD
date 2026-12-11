@@ -43,7 +43,7 @@ jobs:
     - name: Preparar Node
       uses: actions/setup-node@v4
     - name: Instalar dependencias
-      # run: npm ci
+      run: npm ci
     - name: Construir y arrancar el sistema
       env:
         GIT_SHA: ${{ github.sha }}
