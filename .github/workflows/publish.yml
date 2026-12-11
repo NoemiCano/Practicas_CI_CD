@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descarga el código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Preparar node y cahe npm
         uses: actions/setup-node@v4
       - name: Instalar dependencias
@@ -32,7 +32,7 @@ jobs:
       packages: write
     steps:
       - name: Descargar el código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Nombre imagen
         id: image
         run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Preparar node y cache
         uses: actions/setup-node@v4
       - name: Instalar dependencias
